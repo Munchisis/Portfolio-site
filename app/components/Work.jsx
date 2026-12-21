@@ -1,95 +1,42 @@
-import { assets, workData } from "@/assets/assets";
-import Image from "next/image";
+import { workData } from "@/assets/assets";
 import { motion } from "framer-motion"; // or "motion/react"
 import Link from "next/link";
 import React from "react";
 
 const Work = ({ isDarkMode }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      id="work"
-      className="w-full px-[12%] py-10 scroll-mt-20"
-    >
-      <motion.h4
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-center mb-2 text-lg font-Ovo"
-      >
-        My portfolio
-      </motion.h4>
+    <section id="work" className="scroll-mt-20 px-5 py-24 sm:px-8 lg:px-[8%]">
+      <div className="mx-auto max-w-[1280px]">
+        <div>
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#ff775f]">Selected work / 03</p>
+          <h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Built for real people.</h2>
+        </div>
 
-      <motion.h2
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.5 }}
-        className="text-center text-5xl font-Ovo"
-      >
-        My latest projects
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.7, duration: 0.5 }}
-        className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo"
-      >
-        Welcome to my web development portfolio. Here you can find a selection
-        of my latest projects showcasing my skills and expertise.
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.6 }}
-        className="grid grid-cols-autofit my-10 gap-5 dark:text-black"
-      >
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
         {workData.map((project, index) => (
-          <Link href={project.link || "#"} target="_blank" key={index}>
+            <Link href={project.link || "#"} target={project.link ? "_blank" : undefined} key={index} className="group">
             <motion.div
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.3 }}
-              className="aspect-square bg-no-repeat bg-cover bg-center rounded-lg relative cursor-pointer group"
-              style={{ backgroundImage: `url(${project.bgImage})` }}
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.25 }}
+                className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-black/8 bg-[#dedbd3] dark:border-white/10"
             >
-              <div className="bg-white w-10/12 rounded-md absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-5 flex items-center justify-between duration-500 group-hover:bottom-7">
-                <div>
-                  <h2 className="font-semibold">{project.title}</h2>
-                  <p className="text-sm text-gray-700">{project.description}</p>
+                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.03]" style={{ backgroundImage: `url(${project.bgImage})` }} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white sm:p-8">
+                  <div>
+                    <p className="mb-2 text-xs uppercase tracking-[0.16em] text-white/60">{project.title}</p>
+                    <h3 className="max-w-md text-xl font-semibold leading-snug sm:text-2xl">{project.description}</h3>
                 </div>
-                <div className="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition">
-                  <Image
-                    src={assets.send_icon}
-                    alt="send icon"
-                    className="w-5"
-                  />
+                  <div className="ml-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 text-xl backdrop-blur-md transition group-hover:bg-[#ff775f] group-hover:text-[#101014]">
+                    ↗
                 </div>
               </div>
             </motion.div>
           </Link>
         ))}
-      </motion.div>
-
-      <motion.a
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.5 }}
-        href="#work"
-        className="w-max flex items-center justify-center gap-2 text-gray-700 border-[0.5px] border-gray-700 rounded-full py-3 px-10 mx-auto my-20 hover:bg-lightHover duration-500 dark:text-white dark:border-white dark:hover:bg-darkHover"
-      >
-        Show more
-        <Image
-          src={
-            isDarkMode ? assets.right_arrow_bold_dark : assets.right_arrow_bold
-          }
-          alt="Right arrow"
-          className="w-4"
-        />
-      </motion.a>
-    </motion.div>
+        </div>
+      </div>
+    </section>
   );
 };
 

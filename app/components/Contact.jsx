@@ -1,15 +1,15 @@
 "use client";
-import { assets } from "@/assets/assets";
-import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "motion/react";
 import { toast } from "react-toastify";
 
 const Contact = () => {
-  
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const onSubmit = async (event) => {
     event.preventDefault();
+    if (isSubmitting) return;
+    setIsSubmitting(true);
 
     const formData = new FormData(event.target);
 
@@ -32,6 +32,8 @@ const Contact = () => {
       }
     } catch (error) {
       toast.error("Error submitting form");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -41,90 +43,31 @@ const Contact = () => {
       whileInView={{ opacity: 1 }}
       transition={{ duration: 1 }}
       id="contact"
-      className="w-full px-[12%] py-10 scroll-mt-20 bg-[url('/footer-bg-color.png')]  bg-no-repeat bg-center bg-size-[90%_auto] dark:bg-none "
+      className="mx-5 mb-5 scroll-mt-20 rounded-[2rem] bg-[#ff775f] px-5 py-16 text-[#101014] sm:mx-8 sm:px-8 lg:px-[8%]"
     >
-      <motion.h4
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-center mb-2 text-lg font-Ovo "
-      >
-        Connect with me
-      </motion.h4>
-
-      <motion.h2
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.5 }}
-        className="text-center text-5xl font-Ovo"
-      >
-        Get in touch
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.7, duration: 0.5 }}
-        className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo"
-      >
-        I'm excited to connect with you! Whether you have a project in mind,
-        want to discuss potential collaborations, or simply have questions about
-        my work, feel free to reach out.
-      </motion.p>
-
-      <motion.form
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.5 }}
-        className="max-w-2xl mx-auto "
-        onSubmit={onSubmit}
-      >
-        <div className="grid grid-cols-autofit gap-6 mt-10 mb-8">
-          <motion.input
-            initial={{ x: -50, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            transition={{ delay: 1.1, duration: 0.6 }}
-            name="name"
-            type="text"
-            placeholder="Enter your name"
-            required
-            className="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-darkHover/30 dark:border-white/90"
-          />
-
-          <motion.input
-            initial={{ x: 50, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            transition={{ delay: 1.2, duration: 0.6 }}
-            name="email"
-            type="email"
-            placeholder="Enter your email"
-            required
-            className="flex-1 p-3 outline-none border-[0.5px] border-gray-400 rounded-md bg-white dark:bg-darkHover/30 dark:border-white/90"
-          />
+      <div className="mx-auto max-w-[1280px]">
+        <p className="text-sm font-medium uppercase tracking-[0.18em]">Contact / 04</p>
+        <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_.8fr]">
+          <div>
+            <h2 className="text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-[0.92] tracking-[-0.06em]">Have a project in mind?</h2>
+          </div>
+          <motion.form className="rounded-3xl bg-white/75 p-5 backdrop-blur-sm sm:p-7" onSubmit={onSubmit}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <input name="name" type="text" placeholder="Your name" required className="w-full rounded-xl border border-black/10 bg-white px-4 py-3.5 outline-none transition focus:border-black/40" />
+              <input name="email" type="email" placeholder="Email address" required className="w-full rounded-xl border border-black/10 bg-white px-4 py-3.5 outline-none transition focus:border-black/40" />
+            </div>
+            <textarea name="message" rows="5" placeholder="Tell me about your project" required className="mt-4 w-full resize-none rounded-xl border border-black/10 bg-white px-4 py-3.5 outline-none transition focus:border-black/40"></textarea>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="mt-4 flex w-full items-center justify-between rounded-full bg-[#101014] px-6 py-4 text-sm font-medium text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <span>{isSubmitting ? "Sending..." : "Send message"}</span>
+              <span className="text-lg" aria-hidden="true">{isSubmitting ? "" : "↗"}</span>
+            </button>
+          </motion.form>
         </div>
-
-        <motion.textarea
-          initial={{ y: 100, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ delay: 1.3, duration: 0.6 }}
-          rows="6"
-          placeholder="Enter your message"
-          required
-          className="w-full p-4 outline-none border-[0.5px] border-gray-400 rounded-md bg-white mb-6 dark:bg-darkHover/30 dark:border-white/90"
-          name="message"
-        ></motion.textarea>
-
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.3 }}
-          type="submit"
-          className="py-3 px-8 w-max flex items-center justify-between gap-2 bg-black/80 text-white rounded-full mx-auto hover:bg-black duration-500 hover:text-[18px] dark:bg-transparent dark:border-[0.5px] dark:hover:bg-darkHover cursor-pointer dark:border-white/90"
-        >
-          Submit now{" "}
-          <Image src={assets.right_arrow_white} alt="" className="w-4" />
-        </motion.button>
-
-      </motion.form>
+      </div>
     </motion.div>
   );
 };

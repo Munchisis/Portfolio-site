@@ -1,68 +1,66 @@
-import React, { useEffect,useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { assets } from '@/assets/assets';
 
 const Navbar = ({ isDarkMode, setIsDarkMode }) => {
 
-    const[isScroll, setIsScroll] = useState(false)
+    const [isScroll, setIsScroll] = useState(false)
+    const [isMenuOpen, setIsMenuOpen] = useState(false)
     const sideMenuRef = useRef();
 
-    const openMenu = () => {
-        sideMenuRef.current.style.transform = 'translateX(-16rem)'
-    };
-    const closeMenu = () => {
-        sideMenuRef.current.style.transform = 'translateX(16rem)'
-    };
+    const openMenu = () => setIsMenuOpen(true);
+    const closeMenu = () => setIsMenuOpen(false);
 
-    useEffect(()=>{
-        window.addEventListener('scroll', ()=>{
-          if(scrollY > 50){
-            setIsScroll(true)
-          }else{
-            setIsScroll(false)
-          }
+    useEffect(() => {
+        const handleScroll = () => setIsScroll(window.scrollY > 50)
+        handleScroll()
+        window.addEventListener('scroll', handleScroll)
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [])
 
-        })
-    },[])
+    useEffect(() => {
+        document.body.style.overflow = isMenuOpen ? 'hidden' : ''
+
+        const handleEscape = (event) => {
+            if (event.key === 'Escape') closeMenu()
+        }
+
+        window.addEventListener('keydown', handleEscape)
+        return () => {
+            document.body.style.overflow = ''
+            window.removeEventListener('keydown', handleEscape)
+        }
+    }, [isMenuOpen])
 
   return (
     <> 
-      <div className="fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%] dark:hidden">
-        <Image
-          src={assets.header_bg_color}
-          alt="header background"
-          className="w-full"
-          loading="eager"
-        />
-      </div>
+      <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-3 flex items-center justify-between z-50 transition-all duration-300
+        ${isScroll ? "border-b border-black/5 bg-[#f8f7f4]/90 backdrop-blur-xl dark:border-white/8 dark:bg-[#101014]/85" : ""}`}>
 
-      <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 
-        ${isScroll ? "bg-white/50 backdrop-blur-lg shadow-sm dark:bg-darkTheme dark:shadow-white/20 " : ""}`}>
-
-        <a href="#top">
-          <Image
-            src={isDarkMode ? assets.logo_dark : assets.logo}
-            alt="Logo"
-            className="w-29 cursor-pointer mr-24"
-          />
+        <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#ff775f] text-sm text-[#101014]">CE</span>
+          <span className="hidden sm:inline">Chigozie Emuchay</span>
         </a>
 
-        <ul className={`hidden md:flex items-center gap-6 lg:gap-8 
-        rounded-full px-12 py-3 ${isScroll ? "" : "bg-white/50 shadow-lg dark:border dark:border-white/50 dark:bg-transparent"} `}>
+        <ul className="hidden md:flex items-center gap-1 rounded-full border border-black/8 bg-white/70 p-1 text-sm dark:border-white/10 dark:bg-white/5">
 
-          <li><a className="font-ovo" href="#top">Home</a></li>
-          <li><a className="font-ovo" href="#about">About me</a></li>
-          <li><a className="font-ovo" href="#services">Services</a></li>
-          <li><a className="font-ovo" href="#work">My Work</a></li>
-          <li><a className="font-ovo" href="#contact">Contact me</a></li>
+          <li><a className="block rounded-full px-4 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black" href="#about">About</a></li>
+          <li><a className="block rounded-full px-4 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black" href="#services">Services</a></li>
+          <li><a className="block rounded-full px-4 py-2 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black" href="#work">Work</a></li>
         </ul>
 
         <div className='flex items-center gap-4'>
-          <button onClick={()=> setIsDarkMode(prev => !prev)}>
+          <button
+            type="button"
+            aria-label={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+            aria-pressed={isDarkMode}
+            onClick={() => setIsDarkMode(prev => !prev)}
+            className="flex h-9 w-9 items-center justify-center rounded-full transition hover:bg-black/5 dark:hover:bg-white/10"
+          >
             <Image
               src={isDarkMode ? assets.sun_icon : assets.moon_icon}
-              alt="Menu Icon"
-              className='w-6'
+              alt=""
+              className='w-5'
             />
           </button>
 
@@ -72,15 +70,30 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
             src={isDarkMode ? assets.arrow_icon_dark : assets.arrow_icon} alt="arrow-icon" className="w-3 inline" />
           </a>
 
-          <button className='block md:hidden ml-3' onClick={openMenu}>
-           <Image src={isDarkMode ? assets.menu_white : assets.menu_black} alt="Menu-icon" className="w-6 inline" />
+          <button
+            type="button"
+            className='block md:hidden ml-1 flex h-9 w-9 items-center justify-center rounded-full'
+            onClick={openMenu}
+            aria-label="Open navigation menu"
+            aria-expanded={isMenuOpen}
+          >
+           <Image src={isDarkMode ? assets.menu_white : assets.menu_black} alt="" className="w-6" />
           </button>
         </div>
 
 
         {/* ------------mobile menu ------------ */}
 
-        <ul ref={sideMenuRef} className='flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 dark:bg-darkHover dark:text-white'>
+        {isMenuOpen && (
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            className="fixed inset-0 z-[49] bg-black/30 backdrop-blur-sm md:hidden"
+            onClick={closeMenu}
+          />
+        )}
+
+        <ul ref={sideMenuRef} className={`fixed right-0 top-0 z-[50] flex h-screen w-64 flex-col gap-4 bg-[#f8f7f4] px-10 py-20 transition-transform duration-500 md:hidden dark:bg-[#101014] dark:text-white ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`} aria-hidden={!isMenuOpen}>
 
           <div className='absolute right-6 top-6' onClick={closeMenu}>
             <Image src={isDarkMode ? assets.close_white : assets.close_black} alt='' className='w-5 cursor-pointer'/>

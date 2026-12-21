@@ -1,4 +1,4 @@
-import { Outfit, Ovo } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 
 
@@ -7,13 +7,9 @@ const outfit = Outfit({
   subsets: ["latin"], weight: ["400", "500", "600", "700"]
 });
 
-const ovo = Ovo({
-  subsets: ["latin"], weight: ["400"]
-}); 
-
 export const metadata = {
-  title: "Portfolio - Emuch",
-  description: "Portfolio website of Emuch",
+  title: "Chigozie Emuchay | Full-Stack Engineer",
+  description: "Full-stack engineer building scalable, thoughtful digital products.",
 };
 
 /**
@@ -25,7 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth ">
       <body
-        className={`${outfit.className} ${ovo.className} antialiased leading-8 overflow-x-hidden dark:bg-darkTheme dark:text-white`}
+        className={`${outfit.className} antialiased leading-7 overflow-x-hidden text-[#101014] dark:text-white`}
       >
       
          

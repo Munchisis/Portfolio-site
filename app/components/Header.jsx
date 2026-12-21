@@ -5,98 +5,63 @@ import { motion } from "motion/react";
 
 const Header = () => {
   return (
-    <div className="w-11/12 max-w-3xl text-center mx-auto min-h-screen flex flex-col items-center justify-center gap-6">
-      {/* Avatar */}
-      <motion.div
-        initial={{ scale: 0 }}
-        whileInView={{ scale: 1 }}
-        transition={{ duration: 0.6, type: "spring", stiffness: 100 }}
-      >
-        <Image
-          src={assets.profile_img}
-          alt="Chigozie Emuchay"
-          className="rounded-full w-28 sm:w-32"
-        />
-      </motion.div>
+    <header id="top" className="mx-auto min-h-[92vh] max-w-[1280px] px-5 pb-10 pt-28 sm:px-8 lg:flex lg:items-center lg:px-[8%] lg:pt-24">
+      <div className="grid w-full items-center gap-12 lg:grid-cols-[1.12fr_.88fr]">
+        <div>
+          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-7 flex items-center gap-3 text-sm">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_5px_rgba(16,185,129,.12)]" />
+            <span className="text-gray-500 dark:text-white/55">Available for select projects</span>
+          </motion.div>
 
-      {/* Name */}
-      <motion.h3
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5 }}
-        className="text-xl md:text-2xl font-Ovo flex items-center gap-2"
-      >
-        Hi, I’m Chigozie
-        <Image src={assets.hand_icon} alt="wave" className="w-5" />
-      </motion.h3>
-
-      {/* Role */}
-      <p className="text-sm text-gray-500 dark:text-gray-400">
-        Full Stack Engineer · React · Node.js · Scalable Systems
-      </p>
-
-      {/* Main Headline */}
       <motion.h1
-        initial={{ y: -30, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.7 }}
-        className="text-3xl sm:text-5xl font-semibold leading-tight"
+            initial={{ y: 24, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.08 }}
+        className="text-[clamp(3.25rem,7vw,7.25rem)] font-semibold leading-[0.88] tracking-[-0.065em]"
       >
-        I build{" "}
-        <span className="text-[#FF6363] dark:text-[#f1c1f1]">
-          production-ready
-        </span>{" "}
-        web applications that are fast, scalable, and reliable
+            I turn complex ideas into{" "}
+            <span className="text-[#ff775f]">products that work.</span>
       </motion.h1>
 
-      {/* Supporting line */}
       <motion.p
         initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        className="max-w-xl text-gray-600 dark:text-gray-400 text-sm sm:text-base"
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mt-7 max-w-xl text-base leading-7 text-gray-600 dark:text-white/60 sm:text-lg"
       >
-        4+ years experience building full-stack applications across the MERN &
-        PERN stack — from intuitive frontends to secure backend systems and
-        cloud deployment.
+            Full-stack engineer focused on fast, accessible interfaces and reliable systems that scale.
       </motion.p>
 
-      {/* CTA Buttons */}
-      <div className="flex flex-col sm:flex-row items-center gap-4 mt-4">
+          <div className="mt-9 flex flex-wrap items-center gap-3">
         <motion.a
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          href="#projects"
-          className="px-8 py-3 rounded-full bg-black text-white flex items-center gap-2 hover:scale-105 transition dark:bg-white dark:text-black"
+              initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, delay: 0.35 }}
+              href="#work"
+              className="rounded-full bg-[#101014] px-6 py-3.5 text-sm font-medium text-white transition hover:-translate-y-0.5 dark:bg-white dark:text-[#101014]"
         >
-          View Projects
-          <Image src={assets.right_arrow_white} alt="" className="w-4" />
+              Explore my work
         </motion.a>
 
-        <motion.a
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          href="#contact"
-          className="px-8 py-3 rounded-full border border-gray-400 flex items-center gap-2 hover:scale-105 transition"
-        >
-          Contact Me
-        </motion.a>
-
-        <motion.a
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          href="/Emuchay_Chigozie_Fullstack_CV.pdf"
-          download
-          className="px-8 py-3 rounded-full border border-gray-400 flex items-center gap-2 hover:scale-105 transition"
-        >
-          Resume
-          <Image src={assets.download_icon} alt="" className="w-4" />
-        </motion.a>
+            <motion.a initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, delay: 0.42 }} href="#contact" className="rounded-full border border-black/15 px-6 py-3.5 text-sm font-medium transition hover:border-black/40 dark:border-white/15">
+              Let&apos;s talk
+            </motion.a>
       </div>
     </div>
+
+        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }} className="relative mx-auto w-full max-w-[500px] lg:ml-auto">
+          <div className="absolute -inset-5 rounded-[2.5rem] bg-[#ff775f]/10 blur-2xl" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-black/8 bg-[#e9e5dc] p-3 dark:border-white/10 dark:bg-white/5">
+            <Image src={assets.profile_img} alt="Chigozie Emuchay" priority className="aspect-[4/5] w-full rounded-[1.5rem] object-cover" />
+            <div className="absolute bottom-7 left-7 right-7 flex items-end justify-between rounded-2xl border border-white/20 bg-black/65 p-4 text-white backdrop-blur-md">
+              <div>
+                <p className="text-xs text-white/60">Currently building</p>
+                <p className="mt-1 font-medium">Digital products with impact</p>
+              </div>
+              <span className="text-2xl">↗</span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </header>
   );
 };
 

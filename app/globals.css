@@ -3,13 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 html {
-  font-family: Outfit;
+  scroll-behavior: smooth;
 }
 
-@layer utilities {
-
-}
- /* Light mode */
 @theme{
   --font-Outfit: "Outfit", sans-serif;
   --font-Ovo: "Ovo", serif;
@@ -27,10 +23,30 @@ html {
   --grid-template-columns-autofit: repeat(auto-fit, minmax(200px, 1fr));
 }
 
- 
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
+  body {
+    background:
+      radial-gradient(circle at 8% 12%, rgba(255, 204, 128, 0.14), transparent 28rem),
+      #f8f7f4;
+  }
 
+  .dark body {
+    background:
+      radial-gradient(circle at 8% 12%, rgba(124, 92, 255, 0.12), transparent 28rem),
+      #101014;
+  }
 
+  ::selection {
+    background: #ff775f;
+    color: #101014;
+  }
 
-
+  a, button, input, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
      

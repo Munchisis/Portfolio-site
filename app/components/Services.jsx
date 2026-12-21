@@ -1,74 +1,40 @@
-import { assets, serviceData } from "@/assets/assets";
+import { serviceData } from "@/assets/assets";
 import Image from "next/image";
 import React from "react";
 import { motion } from "motion/react";
 
 const Services = () => {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1 }}
-      id="services"
-      className="w-full px-[12%] py-10 scroll-mt-30"
-    >
-      <motion.h4
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-center mb-2 text-lg font-Ovo"
-      >
-        What I offer
-      </motion.h4>
-
-      <motion.h2
-        initial={{ y: -20, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="text-center text-5xl font-Ovo"
-      >
-        My Services
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.7, duration: 0.5 }}
-        className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo text-gray-600 dark:text-white/80"
-      >
-        I build scalable, production-ready web applications with a focus on
-        performance, reliability, and real-world usability. My work spans
-        frontend development, backend systems, and API-driven architecture.
-      </motion.p>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.6 }}
-        className="grid grid-cols-autofit gap-6 my-10 "
-      >
+    <section id="services" className="scroll-mt-20 px-5 py-24 sm:px-8 lg:px-[8%]">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="flex items-end justify-between gap-6">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#ff775f]">Services / 02</p>
+            <h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">How I can help.</h2>
+          </div>
+        </div>
+        <div className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-black/8 bg-black/8 dark:border-white/10 dark:bg-white/10 md:grid-cols-2 lg:grid-cols-4">
         {serviceData.map(({ icon, title, description, link }, index) => (
           <motion.div
-            whileHover={{ scale: 1.05 }}
+              whileHover={{ y: -4 }}
             key={index}
-            className="border border-gray-300 rounded-lg px-8 py-12 hover:shadow-black 
-            cursor-pointer hover:bg-lightHover hover:-translate-y-1 duration-500 dark:hover:bg-darkHover"
+              className="group min-h-72 bg-[#f8f7f4] p-7 transition-colors duration-300 hover:bg-white dark:bg-[#101014] dark:hover:bg-white/[0.045]"
           >
-            <Image src={icon} alt="" className="w-10" />
-            <h3 className="text-lg my-4 text-gray-700 dark:text-white">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-black/[0.055] dark:bg-white/[0.07]">
+                <Image src={icon} alt="" className="w-6" />
+              </div>
+              <p className="mt-12 text-xs text-gray-400">0{index + 1}</p>
+            <h3 className="text-xl font-semibold my-3">
               {title}
             </h3>
-            <p className="text-sm text-gray-600 leading-5 dark:text-white/80">
+              <p className="text-sm leading-6 text-gray-600 dark:text-white/55">
               {description}
             </p>
-            <a href={link} className="flex items-center gap-2 text-sm mt-5">
-              Read more{" "}
-              <Image alt="" src={assets.right_arrow} className="w-4" />
-            </a>
           </motion.div>
         ))}
-      </motion.div>
-    </motion.div>
+        </div>
+      </div>
+    </section>
   );
 };
 
